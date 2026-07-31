@@ -1,0 +1,7 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Deployment tooling (if ever linked to Vercel/Netlify CLIs)
+.vercel/
+.netlify/

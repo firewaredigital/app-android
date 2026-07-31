@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Leandre — Em breve no Google Play</title>
+  <meta name="description" content="App oficial da campanha da Deputada Federal Leandre Dal Ponte (Paraná). Em breve disponível no Google Play para Android.">
+  <meta name="theme-color" content="#f6f0fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f081f" media="(prefers-color-scheme: dark)">
+
+  <!-- Social sharing (Open Graph / Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leandre — Campanha 2026">
+  <meta property="og:title" content="Leandre — Em breve no Google Play">
+  <meta property="og:description" content="Toque para baixar o app oficial no Google Play.">
+  <meta property="og:locale" content="pt_BR">
+  <!--
+    og:image uses a relative path, which WhatsApp/Facebook resolve against the
+    page URL. For maximum crawler compatibility, replace it with the absolute
+    URL after deploying (e.g. https://YOUR-DOMAIN/assets/img/og-image.jpg).
+  -->
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Ícone do aplicativo Leandre">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-state="pending">
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <div id="hero-icon" class="icon-badge" aria-hidden="true">
+        <img id="hero-icon-img" class="icon-badge__img" src="assets/img/app-icon.jpg" alt="" width="320" height="320" decoding="async" fetchpriority="high">
+        <svg class="icon-badge__glyph" viewBox="0 0 576 512" focusable="false">
+          <path fill="#ffffff" d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m273.7-144.48,47.94-83a10,10,0,1,0-17.27-10h0l-48.54,84.07a301.25,301.25,0,0,0-246.56,0L116.18,64.45a10,10,0,1,0-17.27,10h0l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-146.85-226.55"/>
+        </svg>
+      </div>
+
+      <p class="status-pill">
+        <span data-copy-pending>Em breve no Google&nbsp;Play</span>
+        <span data-copy-live>Disponível no Google&nbsp;Play</span>
+      </p>
+
+      <h1 id="page-title" class="title">
+        <span data-copy-pending>Estamos quase lá!</span>
+        <span data-copy-live>Tudo pronto para você!</span>
+      </h1>
+
+      <p class="subtitle">
+        <span data-copy-pending>O app <strong data-app-name>Leandre</strong> está em fase final de publicação no Google&nbsp;Play. Guarde este link: assim que o app for publicado, o botão abaixo levará você direto para a página oficial de download.</span>
+        <span data-copy-live>Toque no botão abaixo para abrir a página do app <strong data-app-name>Leandre</strong> no Google&nbsp;Play e instalar gratuitamente no seu celular Android.</span>
+      </p>
+
+      <a id="store-cta" class="cta" href="#" rel="noopener" aria-describedby="redirect-hint">
+        <svg class="cta__glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="#00D7FE" d="M4 2 13.2 12 4 22Z"/>
+          <path fill="#00F076" d="M4 2 16.6 9.4 13.2 12Z"/>
+          <path fill="#F63448" d="M4 22 16.6 14.6 13.2 12Z"/>
+          <path fill="#FFCE00" d="M16.6 9.4 19.9 11.3a.86.86 0 0 1 0 1.4L16.6 14.6 13.2 12Z"/>
+        </svg>
+        <span class="cta__label">
+          <span class="cta__eyebrow">Baixar no</span>
+          <span class="cta__store">Google Play</span>
+        </span>
+      </a>
+
+      <p id="redirect-hint" class="redirect-hint" hidden></p>
+
+      <noscript>
+        <p class="noscript-note">Este endereço redireciona para o Google&nbsp;Play. Ative o JavaScript no seu navegador para continuar.</p>
+      </noscript>
+    </section>
+
+    <footer class="footer">
+      <p>© <span data-year>2026</span> <span data-app-name>Leandre</span> · Todos os direitos reservados.</p>
+      <p class="footer__hint">Página oficial de download do aplicativo.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

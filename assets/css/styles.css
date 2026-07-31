@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Provisional Google Play link page — styles
+   Brand palette taken from the Leandre app (theme #6b03d5, dark #0f081f).
+   Mobile-first, responsive, light/dark aware, reduced-motion aware.
+   ========================================================================== */
+
+:root {
+  --brand: #6b03d5;
+  --brand-strong: #5502aa;
+  --bg-gradient: linear-gradient(180deg, #ffffff 0%, #f6f0fd 55%, #ece0fb 100%);
+  --card-bg: #ffffff;
+  --card-border: rgba(107, 3, 213, 0.08);
+  --card-shadow: 0 24px 70px -30px rgba(63, 8, 116, 0.35);
+  --hero-gradient: linear-gradient(145deg, #8b2fe8 0%, #6b03d5 55%, #4a0296 100%);
+  --hero-shadow: 0 14px 30px -12px rgba(107, 3, 213, 0.55);
+  --text-primary: #1c1030;
+  --text-secondary: #5a4d73;
+  --pill-bg: rgba(107, 3, 213, 0.1);
+  --pill-text: #6b03d5;
+  --pill-live-bg: rgba(22, 163, 74, 0.12);
+  --pill-live-text: #15803d;
+  --cta-bg: #170d26;
+  --cta-text: #ffffff;
+  --cta-shadow: 0 16px 34px -16px rgba(23, 13, 38, 0.55);
+  --toast-bg: #1c1030;
+  --toast-text: #ffffff;
+  --focus-ring: rgba(107, 3, 213, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-gradient: linear-gradient(180deg, #0f081f 0%, #150b29 60%, #1b0f33 100%);
+    --card-bg: #1a0f2e;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 24px 70px -30px rgba(0, 0, 0, 0.8);
+    --hero-shadow: 0 14px 30px -10px rgba(107, 3, 213, 0.45);
+    --text-primary: #f4effc;
+    --text-secondary: #b6a8d4;
+    --pill-bg: rgba(167, 108, 245, 0.16);
+    --pill-text: #c9a2ff;
+    --pill-live-bg: rgba(74, 222, 128, 0.15);
+    --pill-live-text: #4ade80;
+    --cta-bg: #f5f2fb;
+    --cta-text: #170d26;
+    --cta-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.7);
+    --toast-bg: #f4effc;
+    --toast-text: #1c1030;
+    --focus-ring: rgba(201, 162, 255, 0.55);
+  }
+}
+
+/* --------------------------------- Base ---------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: Roboto, "Google Sans", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* -------------------------------- Layout --------------------------------- */
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+.card {
+  margin: auto;
+  width: 100%;
+  max-width: 30rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: clamp(32px, 7vw, 48px) clamp(24px, 6vw, 44px);
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  animation: card-rise 0.55s ease-out both;
+}
+
+/* ------------------------------- Hero icon ------------------------------- */
+
+.icon-badge {
+  width: clamp(84px, 24vw, 104px);
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  border-radius: 26%;
+  background: var(--hero-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--hero-shadow);
+  overflow: hidden; /* clips the app icon to the squircle shape */
+}
+
+.icon-badge__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.icon-badge__glyph {
+  display: none;
+  width: 58%;
+  height: 58%;
+}
+
+/* Fallback: the platform glyph replaces a missing/broken app icon image. */
+.icon-badge--fallback .icon-badge__img {
+  display: none;
+}
+
+.icon-badge--fallback .icon-badge__glyph {
+  display: block;
+}
+
+/* ------------------------------ Status pill ------------------------------ */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.status-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+body[data-state="live"] .status-pill {
+  background: var(--pill-live-bg);
+  color: var(--pill-live-text);
+}
+
+/* ------------------------ State-dependent copy --------------------------- */
+
+body[data-state="pending"] [data-copy-live] {
+  display: none;
+}
+
+body[data-state="live"] [data-copy-pending] {
+  display: none;
+}
+
+/* --------------------------------- Text ---------------------------------- */
+
+.title {
+  font-size: clamp(1.6rem, 5.4vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: clamp(0.98rem, 2.9vw, 1.06rem);
+  margin-bottom: 28px;
+}
+
+/* ---------------------------------- CTA ----------------------------------- */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 26px;
+  border-radius: 16px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  text-decoration: none;
+  box-shadow: var(--cta-shadow);
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.cta__glyph {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.cta__label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.cta__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+  letter-spacing: 0.02em;
+}
+
+.cta__store {
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------- Redirect + notes ----------------------------- */
+
+.redirect-hint {
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.redirect-hint::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -1px;
+  animation: spin 0.9s linear infinite;
+}
+
+.noscript-note {
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* -------------------------------- Footer ---------------------------------- */
+
+.footer {
+  padding: 28px 12px 8px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.footer__hint {
+  margin-top: 4px;
+  opacity: 0.75;
+}
+
+/* --------------------------------- Toast ---------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 26rem);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 10;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Animations -------------------------------- */
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------- Small viewports ----------------------------- */
+
+@media (max-width: 360px) {
+  .card {
+    border-radius: 22px;
+  }
+
+  .cta {
+    width: 100%;
+  }
+}
