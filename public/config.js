@@ -12,15 +12,18 @@
  *
  *        STORE_URL: 'https://play.google.com/store/apps/details?id=br.com.leandre.app',
  *
- *  3. Redeploy this folder (or just re-upload this file). Done — the page
- *     immediately switches to "live" mode and starts sending every visitor
- *     to Google Play.
+ *  3. Commit and push (the host rebuilds automatically), or re-upload the
+ *     built site. Done — the page immediately switches to "live" mode and
+ *     starts sending every visitor to Google Play.
  *
  *  IMPORTANT: do not fill STORE_URL before the app is actually live on
  *  Google Play — the URL only starts working after publication.
  *
  *  While STORE_URL is empty the page stays in "coming soon" mode: the CTA
  *  shows a friendly notice instead of navigating.
+ *
+ *  This file is served as-is (it is NOT bundled), so it can also be edited
+ *  directly on any static host without rebuilding the project.
  */
 window.APP_CONFIG = {
   // Name shown on the page and in the browser tab.

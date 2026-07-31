@@ -75,10 +75,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-[hidden] {
-  display: none !important;
-}
-
 /* -------------------------------- Layout --------------------------------- */
 
 .page {
@@ -126,18 +122,9 @@ body {
 }
 
 .icon-badge__glyph {
-  display: none;
+  display: block;
   width: 58%;
   height: 58%;
-}
-
-/* Fallback: the platform glyph replaces a missing/broken app icon image. */
-.icon-badge--fallback .icon-badge__img {
-  display: none;
-}
-
-.icon-badge--fallback .icon-badge__glyph {
-  display: block;
 }
 
 /* ------------------------------ Status pill ------------------------------ */
@@ -166,19 +153,9 @@ body {
   animation: pulse-dot 1.8s ease-in-out infinite;
 }
 
-body[data-state="live"] .status-pill {
+.status-pill--live {
   background: var(--pill-live-bg);
   color: var(--pill-live-text);
-}
-
-/* ------------------------ State-dependent copy --------------------------- */
-
-body[data-state="pending"] [data-copy-live] {
-  display: none;
-}
-
-body[data-state="live"] [data-copy-pending] {
-  display: none;
 }
 
 /* --------------------------------- Text ---------------------------------- */
@@ -253,7 +230,7 @@ body[data-state="live"] [data-copy-pending] {
   letter-spacing: -0.01em;
 }
 
-/* --------------------------- Redirect + notes ----------------------------- */
+/* --------------------------- Redirect hint -------------------------------- */
 
 .redirect-hint {
   margin-top: 18px;
@@ -272,12 +249,6 @@ body[data-state="live"] [data-copy-pending] {
   margin-right: 8px;
   vertical-align: -1px;
   animation: spin 0.9s linear infinite;
-}
-
-.noscript-note {
-  margin-top: 18px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
 }
 
 /* -------------------------------- Footer ---------------------------------- */
