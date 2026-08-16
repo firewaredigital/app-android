@@ -1,10 +1,14 @@
-# Provisional Google Play Link — Leandre (Android)
+# Google Play Link — Leandre (Android)
 
-A small **React + Vite + TypeScript** single-page site that serves as the
-**provisional Google Play link** for the Leandre app while it is still being
-published. Share this page's URL wherever the "Get it on Google Play" link is
-required; once the app is live, flip one line of configuration and the same
-URL starts redirecting every visitor to the real Google Play page.
+A small **React + Vite + TypeScript** single-page site that acts as the
+**Google Play link** for the Leandre app. Share this page's URL wherever the
+"Get it on Google Play" link is required.
+
+> **Status: LIVE.** The app is published (applicationId
+> `deputada.leandre.dal.ponte`) and the page points at its store listing:
+> <https://play.google.com/store/apps/details?id=deputada.leandre.dal.ponte>
+> The CTA opens Google Play and, because `AUTO_REDIRECT` is enabled, visitors
+> are sent there automatically ~1.5 s after the page loads.
 
 ## How it works
 
@@ -22,28 +26,26 @@ rebuilding. Invalid values (non-HTTPS, unparsable, or containing placeholder
 tokens such as `com.suaempresa.seuapp`) are treated as *not configured*, so a
 half-edited config can never send visitors to a broken destination.
 
-## Activating the real link (the only step you will ever need)
+## Changing the store link or the redirect behavior
 
-The final URL is **already known**, because Google Play URLs are derived from
-the app's `applicationId` (`br.com.leandre.app`):
+Everything lives in [`public/config.js`](public/config.js) — edit it, commit
+and push, and Vercel redeploys automatically:
 
+```js
+// current, live — Google Play URLs are derived from the applicationId
+STORE_URL: 'https://play.google.com/store/apps/details?id=deputada.leandre.dal.ponte',
+AUTO_REDIRECT: true,             // false = visitors stay on the page
+AUTO_REDIRECT_DELAY_SECONDS: 1.5 // clamped to 0–30
+APP_NAME: 'Leandre',             // shown on the page and in the tab
 ```
-https://play.google.com/store/apps/details?id=br.com.leandre.app
-```
 
-1. Wait until the app is actually live on Google Play (the URL above only
-   starts working after publication).
-2. Edit [`public/config.js`](public/config.js) and fill in:
+Setting `AUTO_REDIRECT: false` keeps visitors on the landing page, where the
+CTA still opens Google Play on click.
 
-   ```js
-   STORE_URL: 'https://play.google.com/store/apps/details?id=br.com.leandre.app',
-   ```
-
-3. Commit and push (Vercel/your host rebuilds automatically). The page
-   immediately switches to `live` mode.
-
-Optional settings in the same file: `AUTO_REDIRECT` (default `true`),
-`AUTO_REDIRECT_DELAY_SECONDS` (default `1.5`, clamped to 0–30) and `APP_NAME`.
+The store URL is covered by regression tests
+([`src/shippedConfig.test.tsx`](src/shippedConfig.test.tsx)): if it is ever
+emptied, broken, pointed at a non-Google host, or made to carry a different
+`applicationId`, `npm test` fails.
 
 ## Project structure
 
@@ -51,7 +53,7 @@ Optional settings in the same file: `AUTO_REDIRECT` (default `true`),
 android/
 ├── index.html                  # Vite entry: meta/OG tags, loads config.js + bundle
 ├── public/                     # Served as-is at the site root
-│   ├── config.js               # THE launch-day file (window.APP_CONFIG)
+│   ├── config.js               # THE store-link file (window.APP_CONFIG)
 │   ├── favicon.svg             # Brand favicon (purple + Android glyph)
 │   ├── app-icon.jpg            # Real app icon, 320 px hero image
 │   ├── apple-touch-icon.png    # 180 px home-screen icon (iOS visitors)
@@ -64,6 +66,7 @@ android/
 │   ├── lib/storeLink.ts        # Pure, typed URL/config helpers
 │   ├── lib/storeLink.test.ts   # Unit tests (Vitest)
 │   ├── App.test.tsx            # Component tests (Testing Library + jsdom)
+│   ├── shippedConfig.test.tsx  # Regression tests on the real public/config.js
 │   ├── hooks/
 │   │   ├── useAutoRedirect.ts  # Countdown + location.replace()
 │   │   └── useToast.ts         # Re-triggerable aria-live toast state
@@ -93,6 +96,12 @@ npm run lint       # ESLint (typescript-eslint + react-hooks)
 npm run build      # type-check + production build into dist/
 npm run preview    # serve the production build locally
 ```
+
+**Node ≥ 22.12 is required to run `npm test`.** jsdom (via `cssstyle` →
+`@asamuzakjp/css-color`) `require()`s an ES module, which older runtimes
+reject with `ERR_REQUIRE_ESM`; support for that landed in Node 22.12. Older
+versions such as 22.4 fail before any test executes. `npm run build` and the
+Vercel deploy are unaffected — they do not load jsdom.
 
 ## Deploying
 

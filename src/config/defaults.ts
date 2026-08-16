@@ -1,5 +1,5 @@
 /**
- * Central constants for the provisional Google Play link page.
+ * Central constants for the Google Play link page.
  * Defaults mirror public/config.js; user-facing strings are Brazilian
  * Portuguese by design (code and comments stay in English).
  */

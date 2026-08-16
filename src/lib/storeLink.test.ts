@@ -7,7 +7,7 @@ import {
   resolveConfig,
 } from './storeLink';
 
-const REAL_PLAY_URL = 'https://play.google.com/store/apps/details?id=br.com.leandre.app';
+const REAL_PLAY_URL = 'https://play.google.com/store/apps/details?id=deputada.leandre.dal.ponte';
 
 test('normalizeStoreUrl trims and keeps full HTTPS URLs', () => {
   expect(normalizeStoreUrl(`  ${REAL_PLAY_URL}  `)).toBe(REAL_PLAY_URL);
@@ -15,7 +15,7 @@ test('normalizeStoreUrl trims and keeps full HTTPS URLs', () => {
 
 test('normalizeStoreUrl prepends https:// when the scheme is missing', () => {
   expect(
-    normalizeStoreUrl('play.google.com/store/apps/details?id=br.com.leandre.app'),
+    normalizeStoreUrl('play.google.com/store/apps/details?id=deputada.leandre.dal.ponte'),
   ).toBe(REAL_PLAY_URL);
 });
 
@@ -33,7 +33,7 @@ test('isConfiguredUrl rejects empty and junk values', () => {
 
 test('isConfiguredUrl rejects non-HTTPS URLs', () => {
   expect(
-    isConfiguredUrl('http://play.google.com/store/apps/details?id=br.com.leandre.app'),
+    isConfiguredUrl('http://play.google.com/store/apps/details?id=deputada.leandre.dal.ponte'),
   ).toBe(false);
 });
 
@@ -49,7 +49,7 @@ test('isConfiguredUrl accepts the real Google Play URL of the app', () => {
 
 test('isConfiguredUrl accepts a scheme-less Google Play URL', () => {
   expect(
-    isConfiguredUrl('play.google.com/store/apps/details?id=br.com.leandre.app'),
+    isConfiguredUrl('play.google.com/store/apps/details?id=deputada.leandre.dal.ponte'),
   ).toBe(true);
 });
 

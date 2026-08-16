@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
-const LIVE_URL = 'https://play.google.com/store/apps/details?id=br.com.leandre.app';
+const LIVE_URL = 'https://play.google.com/store/apps/details?id=deputada.leandre.dal.ponte';
 
 const replaceSpy = vi.fn();
 const originalLocation = window.location;

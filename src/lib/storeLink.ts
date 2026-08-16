@@ -1,5 +1,5 @@
 /**
- * Pure helpers for the provisional store-link page.
+ * Pure helpers for the store-link page.
  *
  * All functions accept `unknown` input on purpose: the runtime config
  * (public/config.js) is hand-edited on launch day, so nothing about its
